@@ -1,52 +1,71 @@
-***
+# PROYECTO TATTO — Monorepo de Dossiers Técnicos, Síntesis Vectorial y Validación Formal
 
-# 📘 PROYECTO TATTO: Arquitectura Unificada de Fuente Lineal (LaTeX / CircuiTikZ)
-**DOCUMENTO MAESTRO DE INSTRUCCIONES Y ROADMAP PARA IA**
+**Ecosistema Multiproyecto en LuaLaTeX / TikZ / CircuiTikZ / PGFPlots y Gemelos Digitales**
 
-## 🎯 1. OBJETIVO PRINCIPAL (El "Qué")
-El objetivo del Proyecto Tatto es renderizar un único esquemático electrónico en LaTeX utilizando la librería `circuitikz` que represente una **Fuente de Alimentación Lineal**. 
+---
 
-El diferenciador absoluto de este proyecto es su **profundidad de abstracción anidada (Zoom-In Topológico)** y su **análisis de señal integrado**. El circuito no es una colección de "cajas negras", sino un diagrama continuo en un solo plano que fusiona tres niveles jerárquicos:
-1.  **Nivel Macro:** Circuito de potencia (Transformador, Rectificador, Filtros).
-2.  **Nivel Silicio (Regulador):** Desglose del regulador lineal (Transistor de paso, protección de sobrecorriente, divisor resistivo).
-3.  **Nivel Transistor (Amplificador):** Desglose del Amplificador de Error dentro del regulador (Par diferencial, espejo de corriente, VAS, Push-Pull).
-4.  **Capa Analítica:** Osciloscopios matemáticos reales superpuestos en el fondo (Background layer) mostrando la evolución temporal de la señal en nodos críticos.
+## 1. Propósito del Repositorio
 
-## 🚧 2. ESTÁNDARES Y RESTRICCIONES NORMATIVAS (Obligatorio)
-Actúas como un Arquitecto de Silicio Senior. No se permiten atajos visuales.
-* **Normativa IEEE:** Uso estricto de convención americana (`american`, `logic ports=ieee`).
-* **Ortogonalidad Estricta:** Las conexiones electrónicas *deben* viajar en ángulos de 90 grados (`|-` o `-|`). Queda terminantemente prohibido el trazado de líneas diagonales ("espagueti") entre componentes.
-* **Aislamiento Físico de Símbolos:** Las líneas de enrutamiento jamás deben atravesar el interior del símbolo de un transistor (NPN/PNP) o núcleo de transformador. Deben rodearlos.
-* **Identidad de Nodos:** Diferenciación visual impecable entre cruces de cables sin conexión y empalmes eléctricos reales (usando `*-*` o nodos circulares rellenos).
-* **Superposición de Capas (Layers):** Los osciloscopios deben existir físicamente en las mismas coordenadas espaciales que el circuito, pero enviados al fondo usando `\begin{pgfonlayer}{background}`. Está prohibido "simular" el fondo enviándolos a coordenadas en `Y` aisladas.
+`Tatto` es un monorepo de ingeniería documental y visualización técnico-matemática construido bajo el **Estándar Multi-Agente 2026**. Su objetivo es producir, para cada tema de electrónica, sistemas de control o física matemática, un **dossier modular, riguroso, paramétricamente agnóstico y computacionalmente reproducible** (`main.pdf`) que integre:
 
-## 🗺️ 3. ROADMAP Y MILESTONES (Hitos de Desarrollo)
+1. **Formalización analítica simbólica** en LaTeX modular compilado vía **LuaLaTeX**.
+2. **Síntesis gráfica vectorial determinista** en `TikZ` / `CircuiTikZ` / `PGFPlots` (figuras `standalone`, geometría limpia sin colisiones y separación explícita en capas PGF).
+3. **Validación cruzada mediante gemelos digitales o verificación simbólica/numérica** (SPICE, MATLAB/Simscape o Python/SymPy/SciPy según el dominio).
+4. **Empaquetado reproducible ISO 32000-1** (`embedfile`) para incrustar los modelos ejecutables dentro del propio PDF.
 
-### Hito 1: Preparación del Lienzo y Espacio de Trabajo (Grid)
-* **Meta:** Definir una cuadrícula de coordenadas maestro (ej. `Vcc` interno en Y=Alto, `GND` en Y=Bajo) para garantizar que los 3 niveles coexistan sin chocar.
-* **Resultado:** Plantilla `standalone` con carga limpia de librerías, orden correcto para evitar conflictos (ej. `xcolor` antes de `tikz`) y definición de estilos de fuente para etiquetas.
+---
 
-### Hito 2: Capa Analítica (El Sistema Oscope)
-* **Meta:** Diseñar una macro `\oscope` robusta que trace funciones matemáticas puras (seno, valor absoluto, exponenciales de carga/descarga).
-* **Resultado:** 5 pantallas distribuidas estratégicamente en el fondo que graficarán: 1) Red AC, 2) Secundario, 3) Rectificación completa, 4) Ripple/Rizado, 5) Salida DC.
+## 2. Catálogo Ontológico de Proyectos
 
-### Hito 3: Enrutamiento del Nivel 1 (Potencia) y Nivel 2 (Regulación)
-* **Meta:** Construir el esqueleto exterior e intermedio.
-* **Resultado:** Un transformador conectado a un puente de diodos discreto. Rieles extendidos que alimentan al transistor de paso de potencia ($Q_{pass}$), integrando la resistencia de sensado ($R_{sc}$), la topología limitadora ($Q_{limit}$) y la referencia Zener de voltaje.
+### Electrónica y Teoría de Circuitos
+| # | Carpeta | Proyecto | Estado |
+| :--- | :--- | :--- | :--- |
+| `01` | [`01_circuito_transformador_regulador_lineal/`](./01_circuito_transformador_regulador_lineal/README.md) | Fuente de Alimentación Lineal Regulada Discreta (Transformador, Rectificador y Regulador BJT End-to-End) | Migrado (proyecto base de referencia) |
+| `02` | [`02_circuito_integrado_lm555/`](./02_circuito_integrado_lm555/README.md) | Circuito Integrado Temporizador LM555 y variantes 555 | Estructura mínima creada (pendiente de especificación) |
+| `03` | [`03_circuito_segundo_orden_rlc/`](./03_circuito_segundo_orden_rlc/README.md) | Circuito de Segundo Orden y Ecuación Diferencial de Segundo Orden (RLC) | Estructura mínima creada (pendiente de especificación) |
 
-### Hito 4: Inserción Quirúrgica del Nivel 3 (Amplificador de Error)
-* **Meta:** Diseñar la topología a nivel transistor y enrutarla al Nivel 2.
-* **Resultado:** Par diferencial NPN alimentado por una fuente de cola, con carga activa de espejo PNP. Salida conectada a un transistor VAS (con capacitor de compensación Miller real), terminando en una etapa Push-Pull Clase AB polarizada con diodos. Todo conectado a la base de $Q_{pass}$ y al divisor de retroalimentación.
+### Ingeniería de Control
+| # | Carpeta | Proyecto | Estado |
+| :--- | :--- | :--- | :--- |
+| `04` | [`04_diagrama_espacio_de_estados/`](./04_diagrama_espacio_de_estados/README.md) | Diagrama de Espacio de Estados para Sistemas de Control Complejos | Estructura mínima creada (pendiente de especificación) |
+| `05` | [`05_diagrama_control_pid/`](./05_diagrama_control_pid/README.md) | Diagrama y Arquitectura de Control PID | Estructura mínima creada (pendiente de especificación) |
 
-### Hito 5: Interconexión Sondas-Circuito (Test Probes)
-* **Meta:** Conectar la pantalla de los osciloscopios (Hito 2) a los nodos físicos del circuito (Hitos 3 y 4).
-* **Resultado:** Líneas punteadas ortogonales que bajan/suben desde los nodos eléctricos críticos hasta los instrumentos de medición en el fondo.
+### Física Matemática, Electromagnetismo y Mecánica Clásica
+| # | Carpeta | Proyecto | Estado |
+| :--- | :--- | :--- | :--- |
+| `06` | [`06_ecuaciones_maxwell_diferencial/`](./06_ecuaciones_maxwell_diferencial/README.md) | Ecuaciones de James Clerk Maxwell en Forma Diferencial (Reducción en Dos Ecuaciones) | Estructura mínima creada (pendiente de especificación) |
+| `07` | [`07_demostracion_coriolis/`](./07_demostracion_coriolis/README.md) | Demostración de la Aceleración y Fuerza de Coriolis | Estructura mínima creada (pendiente de especificación) |
+| `08` | [`08_demostracion_fourier/`](./08_demostracion_fourier/README.md) | Demostración de Análisis de Fourier (Series y Transformada) | Estructura mínima creada (pendiente de especificación) |
+| `09` | [`09_movimiento_armonico_simple/`](./09_movimiento_armonico_simple/README.md) | Movimiento Armónico Simple (MAS) | Tiquete [`TATTO-09`](./tickets/TATTO-09.md) (`alonsoalvaradohr/tatto-09-movimiento-armonico-simple`) |
+| `10` | [`10_ecuaciones_euler_lagrange/`](./10_ecuaciones_euler_lagrange/README.md) | Ecuaciones de Euler-Lagrange y Mecánica Analítica | Tiquete [`TATTO-10`](./tickets/TATTO-10.md) (`alonsoalvaradohr/tatto-10-ecuaciones-euler-lagrange`) |
 
-## ⚠️ 4. HISTORIAL DE ERRORES CRÍTICOS (Lecciones Aprendidas a Evitar)
-La IA a cargo debe leer esto y ajustar su código preventivamente:
-1.  **Fallo de Puntas de Flecha (Unknown arrow tip kind '*'):** En `circuitikz`, usar el modificador `*-` en un `\draw` simple de TikZ puro para simular una sonda causa error de compilación. **Solución obligatoria:** Separar el trazo de la sonda y el nodo visual. Dibujar la línea punteada pura (`--`) y explícitamente dibujar un `\fill` circular en la coordenada final.
-2.  **Ruteo de Nodos con Coordenadas Dinámicas:** Trazar de nodo A a nodo B directamente `(A) -- (B)` a menudo corta a través de otros componentes. **Solución obligatoria:** Forzar cálculos de intersección matemática ortogonal (`(A) |- (B)`).
-3.  **Polaridad de Capacitores Ambigua:** El capacitor estándar `pC` puede renderizarse de cabeza dependiendo de la dirección de trazado. **Solución obligatoria:** Usar componentes estrictos como `eC` y dibujarlos siempre de arriba hacia abajo (del riel positivo al negativo) para anclar el "+" arriba.
+Ver índice consolidado de tiquetes BRÚJULA v4.0 y prompts de arranque en [`tickets/INDEX_TIQUETES_Y_PROMPTS.md`](./tickets/INDEX_TIQUETES_Y_PROMPTS.md).
 
-## 🚀 5. INSTRUCCIÓN DE EJECUCIÓN PARA LA IA
-> "He leído y comprendido el **Proyecto Tatto**. Asumo mi rol como Arquitecto de Silicio. No generaré explicaciones teóricas innecesarias. Me tomaré el tiempo de computación que sea necesario (ciclos de razonamiento profundo) para visualizar la cuadrícula geométrica en mi espacio latente. Mi única salida será un bloque de código LaTeX impecable, estructurado por hitos, comentado y garantizado para compilar sin errores, cumpliendo estrictamente con la abstracción multinivel y las leyes de diseño ortogonal de la IEEE. Procede."
+---
+
+## 3. Gobernanza Raíz (Agnóstica)
+
+- [`GOAL.md`](./GOAL.md): Meta estratégica, criterios verificables de aceptación y restricciones del monorepo.
+- [`AGENTS.md`](./AGENTS.md): Roles multiagente (Orquestador, Roadmapper, Researcher, Technical & Visual Architect, Auditor) y reglas de sandbox.
+- [`PLAN.md`](./PLAN.md): Mapa maestro de proyectos, estructura estándar y ciclo de compuertas (*Phase Gates*).
+- [`.clinerules`](./.clinerules): Reglas operativas de rigor geométrico, capas PGF y estándares por dominio.
+
+---
+
+## 4. Estructura Estándar de Cada Proyecto
+
+Cada carpeta numerada (`01_*` a `09_*`) es autocontenida y sigue la misma taxonomía:
+
+```text
+<XX_proyecto>/
+├── README.md        # Alcance, estado y guía rápida del proyecto
+├── GOAL.md          # Metas verificables y restricciones específicas
+├── PLAN.md          # Plan táctico de fases, capítulos y compuertas
+├── KnowledgeBase/   # Fuentes primarias y referencias catalogadas
+├── preamble/        # Preámbulos modulares LaTeX (paquetes, estilos, macros)
+├── chapters/        # Capítulos del dossier (patrón wrapper + body)
+├── appendices/      # Apéndices y embebido ISO 32000-1
+├── figures/tikz/    # Gráficos y esquemáticos vectoriales standalone
+├── simulations/     # Gemelos digitales / verificación simbólica y numérica
+└── attachments/     # Entregables consolidados y demostraciones formales
+```

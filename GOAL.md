@@ -1,22 +1,28 @@
 # GOAL.md
 
-## 1. META PRINCIPAL (OVERALL GOAL)
-**Objetivo Estratégico:** Sintetizar, enrutar, documentar y validar matemáticamente una topología electrónica de grado industrial para un circuito transformador/regulador lineal end-to-end. El diseño debe ser absolutamente agnóstico a los valores de tensión (escalable de 120V a 12V o de 1200V a 1.2V), utilizando simbología ortonormal paramétrica bajo el estándar IEEE. La entrega final será un dossier técnico modular en LaTeX compilado vía LuaLaTeX, acompañado de esquemáticos renderizados con precisión nanométrica en `circuitikz` y simulaciones emuladas verificables en SPICE/MATLAB.
+## 1. META PRINCIPAL DEL ECOSISTEMA (OVERALL GOAL)
+**Objetivo Estratégico:** Operar el monorepo `Tatto` como un entorno unificado de **síntesis documental, formalización matemática, graficación vectorial determinista y validación computacional reproducible** para proyectos de electrónica, ingeniería de control y física matemática.
 
-## 2. CRITERIOS DE ÉXITO (VERIFIABLE END STATE)
-El proyecto se considerará "DONE" única y exclusivamente cuando el Auditor Agente apruebe con un flag `[PASS]` las siguientes métricas:
-- **Métrica 1 (Fase 0 - Base de Conocimiento):** Existencia verificable del directorio `E:\OneDrive\Proyectos\Tatto\KnowledgeBase` poblado con al menos 5 manuales de referencia técnica (TikZ, Circuitikz, PGFPlots, modelos de transformadores y directrices de SPICE) extraídos del almacenamiento local o de la web.
-- **Métrica 2 (Precisión Topológica):** 100% de las rutas de circuito generadas en `circuitikz` respetan la regla de ortogonalidad absoluta (rutas `|-` o `-|`). Cero colisiones con los núcleos magnéticos o semiconductores. Todos los empalmes tienen nodos explícitos definidos.
-- **Métrica 3 (Agnosticismo Paramétrico):** Ningún componente de hardware en el código fuente de los esquemáticos posee valores absolutos de voltaje, capacitancia o resistencia quemados en el código gráfico. Se utiliza álgebra simbólica.
-- **Métrica 4 (Validación de Simulación):** Generación de al menos un archivo `.m` (MATLAB Simscape) o un netlist `.cir` (SPICE) que represente el modelo matemático exacto del circuito dibujado, capaz de compilar y ejecutarse sin errores sintácticos.
-- **Métrica 5 (Arquitectura de Documento):** El dossier maestro compila correctamente en LuaLaTeX integrando múltiples subdirectorios (`/chapters`, `/figures/tikz` como `standalone`, `/attachments`), sin desbordamientos de memoria (*overfull/underfull* < 5%).
+Cada subproyecto alojado en `Tatto` debe producir un **dossier técnico modular y auto-contenido** compilado en **LuaLaTeX** (`main.pdf`), respaldado por:
+- **Artefactos gráficos vectoriales deterministas** (`TikZ` / `CircuiTikZ` / `PGFPlots`) compilables de forma independiente (`standalone`), con rigor geométrico y separación explícita de capas PGF.
+- **Formalización analítica simbólica y agnóstica** (sin magnitudes arbitrarias quemadas en el modelo teórico ni en los diagramas canónicos).
+- **Gemelos digitales o scripts de verificación reproducibles** (SPICE, MATLAB/Simscape o Python/SymPy/SciPy según el dominio) embebidos en el PDF final bajo el estándar **ISO 32000-1** (`embedfile`).
+
+## 2. CRITERIOS DE ÉXITO POR PROYECTO (VERIFIABLE END STATE)
+Un subproyecto dentro de `Tatto/<proyecto>/` se considerará `DONE` única y exclusivamente cuando el **Auditor Agent** emita `[FINAL_PASS]` verificando las siguientes cinco métricas agnósticas:
+
+- **Métrica 1 (Fase 0 — Base de Conocimiento):** Existencia verificable de `<proyecto>/KnowledgeBase/` poblado con fuentes primarias autoritativas y catalogadas (manuales oficiales, literatura técnica, notas de aplicación o referencias matemáticas verificadas).
+- **Métrica 2 (Determinismo Geométrico y Normativo):** El 100% de las figuras vectoriales en `<proyecto>/figures/tikz/` compilan limpiamente en modo `standalone`, respetan la normativa de su dominio (p. ej., IEEE Std 315 en circuitos, bloques ortogonales en control, notación tensorial/vectorial canónica en física), mantienen trazado limpio sin colisiones y separan anotaciones/instrumentación en capas PGF (`background` / `main` / `foreground`).
+- **Métrica 3 (Agnosticismo Paramétrico y Rigor Simbólico):** Ningún modelo teórico ni diagrama canónico contiene constantes numéricas quemadas que destruyan la generalidad de la ley física o topología. La parametrización numérica se confina a bancos de prueba explícitos.
+- **Métrica 4 (Validación Computacional / Simbólica):** Existencia de al menos un artefacto ejecutable en `<proyecto>/simulations/` (netlist `.cir`, script `.m` o verificación numérica/simbólica `.py`) con correspondencia biunívoca 1:1 con el modelo documentado, capaz de ejecutarse sin errores ni contradicciones con las tablas o gráficas del dossier.
+- **Métrica 5 (Arquitectura Modular y Empaquetado Vivo):** `<proyecto>/main.tex` compila limpiamente con **LuaLaTeX** integrando preámbulos modulares, capítulos (`wrapper + body`), figuras `standalone` y anexos embebidos (`ISO 32000-1`), manteniendo desbordamientos controlados (*overfull/underfull* < 5%).
 
 ## 3. RESTRICCIONES RÍGIDAS (HARD CONSTRAINTS)
-- **Aislamiento de Sistema de Archivos:** Lectura global habilitada para búsqueda de conocimiento empírico en el ordenador anfitrión. **ESCRITURA, MODIFICACIÓN, MOVIMIENTO O BORRADO EXCLUSIVAMENTE RESTRINGIDO AL ENTORNO DE SANDBOX:** `E:\OneDrive\Proyectos\Tatto`. Flag `[FAIL]` inmediato y terminación si se detecta un intento de escritura fuera de esta ruta.
-- **Normativa de Código Electrónico:** Uso exclusivo del estándar IEEE (`logic ports=ieee`). Las capas de instrumentación analítica (osciloscopios) deben renderizarse estrictamente en la capa `background` del motor PGF.
-- **Flujo Atómico por Capítulo:** Cada subcapítulo debe ejecutarse secuencialmente bajo el ciclo: `Investigación -> Documentación -> Ejecución TikZ -> Generación de Código -> Revisión del Código`.
-- **Integridad Topológica:** Prohibidas las alucinaciones de componentes físicos. Toda unión debe ser demostrable eléctrica y lógicamente.
+- **Aislamiento de Sistema de Archivos (Sandbox):** Lectura externa permitida únicamente para investigación de fuentes técnicas. **TODA ESCRITURA, MODIFICACIÓN, MOVIMIENTO O BORRADO QUEDA ESTRICTAMENTE CONFINADA A LA RAÍZ DEL REPOSITORIO:** `E:\OneDrive\08_Boveda_Historica_y_Archivos_Previos\Proyectos_Historicos_y_Disenos\Tatto`.
+- **Aislamiento entre Proyectos:** Cada proyecto es autónomo dentro de su propia carpeta numerada (`01_*`, `02_*`, etc.) y debe mantener rutas relativas internas autocontenidas.
+- **Flujo Atómico por Capítulo/Módulo:** `Investigación -> Documentación -> Ejecución Vectorial (TikZ) -> Validación Computacional -> Auditoría`.
+- **Compuerta Anti-Alucinación:** Prohibido fabricar métricas, citas, teoremas o resultados de simulación no verificados. Toda cifra en tablas del dossier debe coincidir con la salida real del código en `simulations/`.
 
 ## 4. CONDICIONES DE PARADA Y PIVOTE (STOP & PIVOT CONDITIONS)
-- **Stop (Success):** Todos los artefactos generados, y el Agente Auditor ha emitido el flag `[FINAL_PASS]`.
-- **Pivot (Recovery):** Si la compilación de LuaLaTeX devuelve un "Fatal Error" o "Capacity Exceeded", el Agente Ejecutor debe detener la generación de nuevos nodos, aplicar `\usetikzlibrary{external}` para modularizar el gráfico problemático, y limpiar los archivos auxiliares antes de reintentar. Si el error persiste tras 3 intentos, elevar flag al Orchestrator para intervención humana.
+- **Stop (Success):** Todos los artefactos del proyecto objetivo existen, son coherentes entre sí y el Auditor emite `[FINAL_PASS]`.
+- **Pivot (Recovery):** Ante `Fatal Error` o `Capacity Exceeded` en LuaLaTeX, modularizar la figura en `standalone`, habilitar externalización TikZ si aplica, purgar archivos auxiliares (`.aux`, `.log`, `.synctex.gz`) y reintentar. Si un subcomponente acumula 3 rechazos `[FAIL]`, escalar al Orquestador para pivote arquitectónico o arbitraje humano.

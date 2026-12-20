@@ -1,0 +1,19 @@
+\documentclass[border=0pt]{standalone}
+
+% Visual registration proof. Both source PDFs have an identical MediaBox,
+% so the southwest corners coincide without scaling, cropping, or offsets.
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] at (0,0)
+        {\includegraphics{master_integrated_v2_clean.pdf}};
+    \node[anchor=south west, inner sep=0] at (0,0)
+        {\includegraphics{master_integrated_math_clean.pdf}};
+    % Enforce the same physical bounds as both layer PDFs, even if the PDF
+    % inclusion dimensions round by a thousandth of a point in LuaTeX.
+    \pgfresetboundingbox
+    \path[use as bounding box] (0,0) rectangle (53.5,31.5);
+\end{tikzpicture}
+\end{document}

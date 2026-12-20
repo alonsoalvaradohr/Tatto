@@ -1,3 +1,4 @@
+# LaTeX / LuaLaTeX build artifacts
 *.aux
 *.log
 *.synctex.gz
@@ -5,5 +6,30 @@
 *.fdb_latexmk
 *.toc
 *.lof
+*.lot
 *.out
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Temporary & editor directories
+tmp/
 .history/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Independent child project repositories (tracked in their own GitHub repos)
+02_circuito_integrado_lm555/
+03_circuito_segundo_orden_rlc/
+04_diagrama_espacio_de_estados/
+05_diagrama_control_pid/
+06_ecuaciones_maxwell_diferencial/
+07_demostracion_coriolis/
+08_demostracion_fourier/
+09_movimiento_armonico_simple/
+10_ecuaciones_euler_lagrange/

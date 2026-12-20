@@ -1,0 +1,49 @@
+\documentclass[border=0pt]{standalone}
+
+% Equation layer registered to master_integrated_v2_clean.tex.
+% Both layers use centimetre TikZ coordinates and the same fixed MediaBox.
+% This PDF paints no background, so it can be overlaid without masking wires.
+\usepackage{amsmath,amssymb}
+\usepackage[american, cute inductors, american currents, american voltages]{circuitikz}
+
+\ctikzset{transformers/thickness/.code={\ctikzset{quadpoles/thickness=#1}}}
+\ctikzset{
+    logic ports = ieee,
+    bipoles/thickness = 1.5,
+    bipoles/border margin = 1.1,
+    nodes width = 0.05,
+    inductors/coils = 5,
+    inductors/width = 0.6,
+    capacitors/scale = 0.75,
+    resistors/scale = 0.75,
+    diodes/scale = 0.75,
+    transistors/scale = 0.80,
+    sources/scale = 0.80,
+    transistors/thickness = 1.6,
+    transformers/thickness = 1.6,
+    grounds/thickness = 1.6,
+    multipoles/thickness = 1.6
+}
+\tikzset{every node/.append style={font=\Large\bfseries, scale=1.4}}
+
+\begin{document}
+\begin{circuitikz}[american, line width=1.2pt, thick]
+    % Larger transformer relation, placed in open space above the winding.
+    %\node[font=\Large\bfseries, scale=2.03] at (1.2,6.85) {$k_T = \frac{N_s}{N_p}$};
+
+    % Exact expressions from master_integrated_v3_math.tex. All eight retain
+    % their x-coordinates and relative staggering; a common 3 cm lift and a
+    % 1.45x scale use the free upper field while clearing the circuit rail.
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (2.0, 14.5) {$v_{sec}(t) = \frac{N_s}{N_p} v_{ac}(t)$};
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (7.0, 15.6) {$V_{RAW} \approx \hat{v}_{sec} - 2V_D - \frac{I_{load}}{2fC_{filt}}$};
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (12.0, 16.7) {$V_{ref} = V_Z$};
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (18.0, 18.0) {$A_{EA0}\approx g_{m1}\cdot(r_{o2}||r_{o4}||r_{\pi5})$};
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (24.0, 19.0) {$\omega_{p1}\approx\frac{1}{R_{in,VAS}\cdot C_{c}\cdot|A_{VAS0}|}$};
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (30.0, 18.2) {$Z_{out}(s)\approx\frac{\frac{1}{g_{m,pas}}+R_{sc}}{1+T(s)}$};
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (36.0, 18.3) {$S_{V_{RAW}}^{v_{o}}=\frac{1}{1+T_{0}}\cdot(\frac{\partial V_{ref}}{\partial V_{RAW}}\cdot\frac{A_{0}}{\beta_{0}}+\frac{1}{g_{m,pass}r_{o,pass}})$};
+    \node[font=\LARGE\bfseries\boldmath, scale=1.45, align=center, rotate=-45] at (43.0, 15.5) {$v_o = V_{ref} \left(1 + \frac{R_1}{R_2}\right)$};
+
+    \pgfresetboundingbox
+    \path[use as bounding box] (-2.5,-1.5) rectangle (51,30);
+\end{circuitikz}
+\end{document}

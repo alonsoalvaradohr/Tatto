@@ -1,4 +1,4 @@
-\documentclass[border=14pt]{standalone}
+\documentclass[border=0pt]{standalone}
 
 % =============================================================================
 % TATTO PROJECT — MASTER INTEGRATED SYSTEM: BARE-METAL DISCRETE SILICON
@@ -82,7 +82,6 @@
     % Core Transformer Placement
     \node[transformer core, thick, line width=1.2pt] (T1) at (3.0, 4.0) {};
     \node[below=4pt] at (T1.south) {$T_1$};
-    \node[above=4pt] at (T1.north) {$k_T = \frac{N_s}{N_p}$};
     \node[circ] at (T1.inner dot A1) {};
     \node[circ] at (T1.inner dot B1) {};
 
@@ -267,5 +266,9 @@
     % Clean Reference Junction Dot (Fix 4: Placed after all wires and probe lines)
     \node[circ] at (VREF) {};
 
+    % Shared physical canvas with the equation-only PDF. Reset after drawing so
+    % typography cannot silently shift the page origin or MediaBox.
+    \pgfresetboundingbox
+    \path[use as bounding box] (-2.5,-1.5) rectangle (51,30);
 \end{circuitikz}
 \end{document}
