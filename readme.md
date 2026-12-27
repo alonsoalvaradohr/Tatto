@@ -4,7 +4,7 @@
 
 Una colección de dossiers técnicos y láminas vectoriales que vinculan teoría, ecuaciones, esquemas y modelos computacionales reproducibles. Cada tema tiene su propio repositorio y sus propios criterios de verificación; este catálogo conserva la navegación y la gobernanza común.
 
-[Licencia CERN-OHL-S-2.0](./LICENSE) · [Citación](./CITATION.cff) · [Contribuir](./CONTRIBUTING.md)
+[Licencia CERN-OHL-S-2.0](./LICENSE) · [Citación](./CITATION.cff)
 
 ## Galería técnica
 
@@ -48,7 +48,7 @@ Publicado no equivale a certificación integral. El estado detallado y la aproba
 - `simulations/`: modelos ejecutables y evidencia numérica.
 - `README.md`, `GOAL.md`, `PLAN.md`: alcance, estado, requisitos y verificación.
 
-**Gobernanza común:** [GOAL](./GOAL.md) · [PLAN](./PLAN.md) · [AGENTS](./AGENTS.md) · [Índice de tickets BRÚJULA](./tickets/INDEX_TIQUETES_Y_PROMPTS.md).
+**Gobernanza:** cada tema conserva sus propios criterios de aceptación, revisiones y evidencia. Consulte los repositorios enlazados en el catálogo.
 
 Los módulos 02–10 mantienen historiales propios en GitHub. No se requiere incluirlos como carpetas versionadas del catálogo.
 
