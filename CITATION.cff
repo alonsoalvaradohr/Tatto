@@ -4,7 +4,7 @@ title: "Proyecto Tatto: Arquitectura Unificada de Fuente Lineal (LaTeX / CircuiT
 version: "1.0.0"
 date-released: "2026-11-25"
 license: "CERN-OHL-S-2.0"
-repository-code: "https://github.com/alonsoalvaradohr/Tatto"
+repository-code: "https://github.com/alonsoalvaradohr/engineering-visual-atlas"
 authors:
   - family-names: "Alvarado Hernández"
     given-names: "Alonso"
